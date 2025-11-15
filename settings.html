@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Team Management System</title>
+  <link rel="stylesheet" href="styles.css" id="theme-stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Team Management System</h1>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="teams.html">Teams</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="tasks.html">Tasks</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="settings.html">Settings </a></li>
+        <li class="logout-btn"><a href="#" onclick="handleLogout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        
+      </div>
+    </section>
+
+    <section class="settings">
+      <!-- Your settings options can go here -->
+      <h3>General Settings</h3>
+      <div class="setting-item">
+        <label for="theme">Select Theme:</label>
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <label for="notifications">Enable Notifications:</label>
+        <input type="checkbox" id="notifications" checked>
+      </div>
+      <!-- Add more settings options as needed -->
+
+      <!-- Logout button -->
+
+    </section>
+  </main>
+
+  
+
+  <footer>
+    <p>&copy; 2025 Team Management System. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

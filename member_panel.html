@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="panel">
+    <h2 class="panel-title">Team Management System</h2>
+    <div class="panel-content">
+        <div class="background-image"></div>
+        <button class="logout-btn">Logout</button>
+
+      
+    </div>
+	<div>
+		<table class="task-table">
+        <thead>
+          <tr>
+            <th>Task Name</th>
+            <th>Task Description</th>
+            <th>Status</th>
+            <th>Update Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Task 1</td>
+            <td>Description for Task 1</td>
+            <td>In Progress</td>
+            <td><button class="update-report-btn">Update Report</button></td>
+          </tr>
+          <!-- Add more tasks as needed -->
+        </tbody>
+      </table>
+	</div>  
+  </div>
+
+  <script src="app.js"></script>
+
+  <script>
+    // Member panel specific functionality
+    document.querySelector('.logout-btn').addEventListener('click', () => {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'home.html';
+      }
+    });
+
+    document.querySelectorAll('.update-report-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const taskRow = e.target.closest('tr');
+        const taskName = taskRow.querySelector('td:first-child').textContent;
+        const newStatus = prompt(`Update status for "${taskName}":\n1. In Progress\n2. Completed\n3. On Hold`);
+        
+        if (newStatus) {
+          const statuses = ['In Progress', 'Completed', 'On Hold'];
+          const status = statuses[parseInt(newStatus) - 1];
+          if (status) {
+            alert(`Task "${taskName}" status updated to: ${status}`);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
